@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A Protocol Demo - Multi-Agent System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge" id="protocolBadge" title="Click to view workflow">A2A PROTOCOL</div>
+            <h1>Multi-Agent Intelligence System</h1>
+            <p class="subtitle">Agent-to-Agent communication with real-time task delegation</p>
+        </header>
+
+        <!-- Agent Cards -->
+        <div class="agent-cards">
+            <div class="agent-card general">
+                <div class="agent-card-icon">A</div>
+                <div class="agent-card-info">
+                    <span class="agent-card-name">Atlas</span>
+                    <span class="agent-card-role">General Agent</span>
+                </div>
+                <span class="agent-card-status online">Online</span>
+            </div>
+            <div class="agent-card secret">
+                <div class="agent-card-icon">C</div>
+                <div class="agent-card-info">
+                    <span class="agent-card-name">Cipher</span>
+                    <span class="agent-card-role">Research Specialist</span>
+                </div>
+                <span class="agent-card-status online">Online</span>
+            </div>
+        </div>
+
+        <!-- Wave Visualizer -->
+        <div class="visualizer-container">
+            <canvas id="waveCanvas"></canvas>
+            <div id="speakerBadge" class="speaker-badge hidden">
+                <span id="speakerName">Listening...</span>
+            </div>
+            <div id="statusIndicator" class="status-indicator">
+                <span class="status-dot"></span>
+                <span id="statusText">Ready</span>
+            </div>
+        </div>
+
+        <!-- Transcript Display -->
+        <div id="transcriptBox" class="transcript-box hidden">
+            <span id="transcriptText"></span>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-container">
+            <div id="chatPanel" class="chat-panel">
+                <div class="welcome-message">
+                    <div class="welcome-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <p>Welcome to the A2A Protocol Demo</p>
+                    <p class="hint">Ask about specialized topics to see agent-to-agent delegation in action</p>
+                    <div class="topic-chips">
+                        <span class="chip">AI Trends</span>
+                        <span class="chip">A2A Protocol</span>
+                        <span class="chip">Cybersecurity</span>
+                        <span class="chip">Cloud Architecture</span>
+                        <span class="chip">Blockchain</span>
+                        <span class="chip">DevOps</span>
+                        <span class="chip">Quantum Computing</span>
+                        <span class="chip">Startup Funding</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status">
+            <span class="connection-dot disconnected"></span>
+            <span>Connecting...</span>
+        </div>
+    </div>
+
+    <!-- A2A Workflow Diagram Modal -->
+    <div class="workflow-overlay" id="workflowOverlay">
+        <div class="workflow-modal">
+            <div class="workflow-modal-header">
+                <span class="workflow-title">A2A Protocol Workflow</span>
+                <button class="workflow-close" id="workflowClose">&times;</button>
+            </div>
+            <div class="workflow-modal-body">
+                <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+                    <!-- Frontend Layer -->
+                    <rect x="10" y="10" width="700" height="90" rx="10" fill="#3B82F6" fill-opacity="0.06" stroke="#3B82F6" stroke-opacity="0.2" stroke-width="1"/>
+                    <text x="24" y="30" font-size="11" fill="#60A5FA" font-weight="600" font-family="Inter, sans-serif">FRONTEND</text>
+
+                    <!-- Agent Layer -->
+                    <rect x="10" y="115" width="700" height="180" rx="10" fill="#8B5CF6" fill-opacity="0.06" stroke="#8B5CF6" stroke-opacity="0.2" stroke-width="1"/>
+                    <text x="24" y="135" font-size="11" fill="#A78BFA" font-weight="600" font-family="Inter, sans-serif">AGENT LAYER (A2A)</text>
+
+                    <!-- LLM Layer -->
+                    <rect x="10" y="310" width="700" height="70" rx="10" fill="#22C55E" fill-opacity="0.06" stroke="#22C55E" stroke-opacity="0.2" stroke-width="1"/>
+                    <text x="24" y="330" font-size="11" fill="#4ADE80" font-weight="600" font-family="Inter, sans-serif">LLM PROVIDER</text>
+
+                    <!-- User -->
+                    <circle cx="60" cy="55" r="24" fill="#3B82F6" fill-opacity="0.15" stroke="#3B82F6" stroke-width="1.5"/>
+                    <text x="60" y="59" text-anchor="middle" font-size="12" fill="#93C5FD" font-weight="600" font-family="Inter, sans-serif">User</text>
+
+                    <!-- Voice UI -->
+                    <rect x="130" y="35" width="140" height="42" rx="8" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-width="1.5"/>
+                    <text x="200" y="60" text-anchor="middle" font-size="12" fill="#93C5FD" font-weight="500" font-family="Inter, sans-serif">Voice UI + Chat</text>
+
+                    <!-- WebSocket -->
+                    <rect x="320" y="35" width="140" height="42" rx="8" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-width="1.5"/>
+                    <text x="390" y="60" text-anchor="middle" font-size="12" fill="#93C5FD" font-weight="500" font-family="Inter, sans-serif">WebSocket</text>
+
+                    <!-- Arrows: User -> UI -> WS -->
+                    <line x1="84" y1="55" x2="128" y2="55" stroke="#60A5FA" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+                    <line x1="270" y1="55" x2="318" y2="55" stroke="#60A5FA" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+                    <!-- Orchestrator -->
+                    <rect x="280" y="150" width="170" height="48" rx="8" fill="#8B5CF6" fill-opacity="0.15" stroke="#8B5CF6" stroke-width="1.5"/>
+                    <text x="365" y="178" text-anchor="middle" font-size="13" fill="#C4B5FD" font-weight="600" font-family="Inter, sans-serif">Orchestrator</text>
+
+                    <!-- Arrow WS -> Orchestrator -->
+                    <path d="M 390 77 L 390 100 L 365 100 L 365 148" stroke="#A78BFA" stroke-width="1.5" fill="none" marker-end="url(#arrowPurple)"/>
+                    <text x="405" y="118" font-size="10" fill="#A1A1AA" font-family="Inter, sans-serif">user_query</text>
+
+                    <!-- Decision Diamond -->
+                    <polygon points="365,210 400,235 365,260 330,235" fill="#EAB308" fill-opacity="0.12" stroke="#EAB308" stroke-width="1.5"/>
+                    <text x="365" y="239" text-anchor="middle" font-size="10" fill="#FDE047" font-weight="600" font-family="Inter, sans-serif">Trigger?</text>
+
+                    <!-- Arrow Orch -> Decision -->
+                    <line x1="365" y1="198" x2="365" y2="210" stroke="#A78BFA" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+
+                    <!-- Atlas -->
+                    <rect x="80" y="218" width="160" height="48" rx="8" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-width="1.5"/>
+                    <text x="160" y="238" text-anchor="middle" font-size="13" fill="#93C5FD" font-weight="600" font-family="Inter, sans-serif">Atlas</text>
+                    <text x="160" y="254" text-anchor="middle" font-size="10" fill="#71717A" font-family="Inter, sans-serif">General Agent</text>
+
+                    <!-- Cipher -->
+                    <rect x="490" y="218" width="160" height="48" rx="8" fill="#8B5CF6" fill-opacity="0.12" stroke="#8B5CF6" stroke-width="1.5"/>
+                    <text x="570" y="238" text-anchor="middle" font-size="13" fill="#C4B5FD" font-weight="600" font-family="Inter, sans-serif">Cipher</text>
+                    <text x="570" y="254" text-anchor="middle" font-size="10" fill="#71717A" font-family="Inter, sans-serif">Research Specialist</text>
+
+                    <!-- Arrow Decision -> Atlas -->
+                    <line x1="330" y1="235" x2="242" y2="235" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+                    <text x="270" y="228" font-size="10" fill="#A1A1AA" font-family="Inter, sans-serif">direct</text>
+
+                    <!-- Arrow Decision -> Cipher -->
+                    <line x1="400" y1="235" x2="488" y2="235" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+                    <text x="425" y="228" font-size="10" fill="#A1A1AA" font-family="Inter, sans-serif">delegate</text>
+
+                    <!-- A2A Handoff Arrow (dashed) -->
+                    <line x1="240" y1="250" x2="488" y2="250" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+                    <rect x="310" y="271" width="110" height="22" rx="4" fill="#EF4444" fill-opacity="0.1" stroke="none"/>
+                    <text x="365" y="286" text-anchor="middle" font-size="11" fill="#F87171" font-weight="600" font-family="Inter, sans-serif">A2A Handoff</text>
+
+                    <!-- Groq LLM -->
+                    <rect x="260" y="335" width="210" height="36" rx="8" fill="#22C55E" fill-opacity="0.12" stroke="#22C55E" stroke-width="1.5"/>
+                    <text x="365" y="358" text-anchor="middle" font-size="12" fill="#4ADE80" font-weight="600" font-family="Inter, sans-serif">Groq LLM (Llama 3.3)</text>
+
+                    <!-- Arrow Atlas -> Groq -->
+                    <path d="M 160 266 L 160 350 L 258 350" stroke="#22C55E" stroke-width="1.5" fill="none" marker-end="url(#arrowGreen)"/>
+
+                    <!-- Arrow Cipher -> Groq -->
+                    <path d="M 570 266 L 570 350 L 472 350" stroke="#22C55E" stroke-width="1.5" fill="none" marker-end="url(#arrowGreen)"/>
+
+                    <!-- Response arrow back -->
+                    <path d="M 450 150 L 530 150 L 530 55 L 462 55" stroke="#22C55E" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#arrowGreen)"/>
+                    <text x="545" y="108" font-size="10" fill="#4ADE80" font-family="Inter, sans-serif" transform="rotate(-90 545 108)">streamed events</text>
+
+                    <!-- Event Stream Labels -->
+                    <rect x="530" y="38" width="160" height="50" rx="6" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+                    <text x="540" y="54" font-size="9" fill="#71717A" font-family="Inter, sans-serif">Events:</text>
+                    <text x="540" y="66" font-size="9" fill="#93C5FD" font-family="Inter, sans-serif">agent_thinking</text>
+                    <text x="540" y="78" font-size="9" fill="#C4B5FD" font-family="Inter, sans-serif">agent_response</text>
+                    <text x="625" y="66" font-size="9" fill="#F87171" font-family="Inter, sans-serif">agent_consulting</text>
+                    <text x="625" y="78" font-size="9" fill="#4ADE80" font-family="Inter, sans-serif">conversation_end</text>
+
+                    <!-- Arrow markers -->
+                    <defs>
+                        <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#60A5FA"/></marker>
+                        <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#A78BFA"/></marker>
+                        <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#4ADE80"/></marker>
+                        <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#F87171"/></marker>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Right Sidebar Controls -->
+    <div class="controls-sidebar">
+        <button id="askBtn" class="btn-circle btn-primary" title="Ask a question">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93h2c0 3.31 2.69 6 6 6s6-2.69 6-6h2c0 4.08-3.06 7.44-7 7.93V20h4v2H8v-2h4v-4.07z"/>
+            </svg>
+            <span>Ask</span>
+        </button>
+        <button id="stopBtn" class="btn-circle btn-danger" disabled title="Stop">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h12v12H6z"/>
+            </svg>
+            <span>Stop</span>
+        </button>
+        <button id="resetBtn" class="btn-circle btn-outline" title="Reset chat">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+            <span>Reset</span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/websocket.js"></script>
+    <script src="/js/speechToText.js"></script>
+    <script src="/js/textToSpeech.js"></script>
+    <script src="/js/waveVisualizer.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.local
+
+# Build output
+dist/
+
+# Logs
+*.log

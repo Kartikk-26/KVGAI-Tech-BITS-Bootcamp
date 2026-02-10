@@ -1,0 +1,21 @@
+{
+  "name": "algo-visualizer-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Algorithm Visualization - exposes tools for generating step-by-step algorithm visualizations",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "algo-visualizer-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": ["mcp", "algorithm", "visualization", "claude"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^4.3.6"
+  }
+}

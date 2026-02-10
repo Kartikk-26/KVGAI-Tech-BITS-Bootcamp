@@ -1,0 +1,22 @@
+{
+  "name": "mcp-algo-backend",
+  "version": "1.0.0",
+  "description": "Backend with Groq LLM + MCP Client for Algorithm Visualizer",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["mcp", "groq", "algorithm", "visualization"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "groq-sdk": "^0.37.0",
+    "zod": "^4.3.6"
+  }
+}
